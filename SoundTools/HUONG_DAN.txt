@@ -1,0 +1,8 @@
+Thu muc SoundTools nam ngoai Assets nen Unity khong bien dich.
+Day la 2 script Python da dung de tao 5 am thanh, chay de xuat lai file MP3:
+
+  python gen_pickup_sounds.py   -> coin_pickup.mp3, mushroom_pickup.mp3, energy_pickup.mp3
+  python gen_ledge_sounds.py    -> ledge_grab.mp3, ledge_climb.mp3
+
+Can cai: pip install numpy scipy  va  ffmpeg.
+Chep file MP3 tao ra vao Assets/Resources/Sounds/<nhom>/ (giu nguyen ten).

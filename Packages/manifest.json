@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "com.unity.ads": "4.4.2",
     "com.unity.burst": "1.8.21",
     "com.unity.cinemachine": "2.10.7",
     "com.unity.cloud.gltfast": "6.14.1",
@@ -15,10 +16,12 @@
     "com.unity.render-pipelines.universal": "14.0.12",
     "com.unity.searcher": "4.9.2",
     "com.unity.shadergraph": "14.0.12",
+    "com.unity.splines": "2.8.4",
     "com.unity.test-framework": "1.1.33",
     "com.unity.textmeshpro": "3.0.7",
     "com.unity.timeline": "1.7.7",
     "com.unity.ugui": "1.0.0",
+    "com.unity.vectorgraphics": "2.0.0-preview.25",
     "com.unity.visualscripting": "1.9.4",
     "com.unity.modules.ai": "1.0.0",
     "com.unity.modules.androidjni": "1.0.0",

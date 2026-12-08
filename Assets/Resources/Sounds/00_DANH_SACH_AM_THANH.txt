@@ -1,0 +1,146 @@
+DANH SÁCH ÂM THANH – ONLY CLIMB!
+================================
+Tất cả âm thanh là file MP3, nằm trong Assets/Resources/Sounds/<nhóm>/.
+Code gọi âm thanh qua SoundBank.Load("tên_file") (Script/World/SoundBank.cs).
+Muốn thay âm thanh: chép file MP3 mới đè lên, GIỮ NGUYÊN TÊN FILE.
+
+NGUỒN TẠO ÂM THANH (âm nào do code tạo, code nằm ở đâu)
+-------------------------------------------------------
+Âm tạo bằng C# (thư mục Assets/Script/Audio/SoundSynth, mở bằng VS Code):
+  TrapSounds.cs ...... 32 âm bẫy. Tên hàm = tên file viết hoa chữ đầu,
+                       ví dụ saw_buzz -> TrapSounds.SawBuzz(), FlameWhoosh -> TrapSounds.FlameWhoosh()
+  BombSounds.cs ...... mortar_thoomp, mortar_thud, bomb_beep, bomb_boom
+  MonsterSounds.cs ... monster_huh, monster_chomp, monster_poof
+  FireworkSounds.cs .. fw_whoosh, fw_boom, fw_crackle
+  MenuSounds.cs ...... menu_whoosh
+  MusicSynth.cs ...... victory_fanfare, arrival_sting, ascent_riser (soạn nhạc bằng nốt: kèn đồng, trống, vỗ tay, vang)
+  SynthTools.cs ...... 3 hàm tạo âm dùng chung:
+                       Tone()  -> key_chime, door_locked, door_unlock, cp_chime, cp_used, intro_boom
+                       Noise() -> door_creak, door_flash, cp_thud, intro_whoosh
+                       Sweep() -> menu_hover, menu_click
+                       (thông số từng âm nằm ở chỗ gọi: KeyDoor.cs, PortableCheckpoint.cs, IntroCinematic.cs, MainMenuFX.cs)
+  -> Cách làm: tính từng mẫu âm (sample) bằng sóng sin / răng cưa / nhiễu + đường bao (envelope)
+     + lọc, rồi AudioClip.Create(...) + SetData(...). Các âm này đã được xuất sẵn ra MP3;
+     game phát MP3, code chỉ chạy nếu thiếu file MP3.
+
+Âm tạo bằng Python (thư mục SoundTools ở gốc project, ngoài Assets):
+  gen_pickup_sounds.py ... coin_pickup, mushroom_pickup, energy_pickup
+  gen_ledge_sounds.py .... ledge_grab, ledge_climb
+  gen_reward_sounds.py ... reward_claim, quest_complete, chest_open
+
+Âm tải về (Pixabay, không phải code tạo):
+  player_jump, player_land, player_lava_death, bgm_synthwave
+
+01_Player – Nhân vật
+  player_jump ....... Tiếng "vút" khi nhảy                                        PlayerAudioController.cs
+                      (nguồn: Dragon Studio – "Simple Whoosh", Pixabay)
+  player_land ....... Tiếng "bịch" khi tiếp đất                                   PlayerAudioController.cs
+                      (nguồn: freesound_community – "Wooden Thud Mono", Pixabay)
+  player_lava_death . Tiếng "xèo" khi rơi xuống dung nham chết                    PlayerAudioController.cs
+                      (nguồn: freesound_community – "8-bit Sizzle", Pixabay)
+  ledge_grab ........ Hai tay vỗ vào mép khi bám mép (Space lúc trượt mép)        PlayerController.cs
+  ledge_climb ....... Tiếng quần áo + 2 bước chân khi gác chân trèo lên bục       PlayerController.cs
+
+02_Pickups – Vật phẩm nhặt được
+  coin_pickup ....... Nhặt đồng xu (tiếng "ting-ting" 2 nốt)                       CoinPickup.cs
+  mushroom_pickup ... Ăn nấm lò xo (tiếng "boing" nảy lên)                        PowerUpPickup.cs
+  energy_pickup ..... Uống nước tăng lực (bật nắp lon, xèo xèo, vút tăng tốc)     PowerUpPickup.cs
+
+03_Traps – Bẫy
+  saw_buzz .......... Lưỡi cưa chạy trên ray (âm thanh lặp liên tục)               SawRunner.cs
+  saw_clang ......... Lưỡi cưa chạm trúng người chơi                              SawRunner.cs
+  blade_whir ........ Tiếng vù của dao quay (lặp)                                  BladeSpinner.cs
+  blade_clang ....... Dao quay chém trúng                                         BladeSpinner.cs
+  spinblade_whir .... Lưỡi xoay tròn (lặp)                                        SpinBlade.cs
+  spinblade_slice ... Lưỡi xoay chém trúng                                        SpinBlade.cs
+  spike_rattle ...... Chông rung lên cảnh báo sắp trồi lên                        SpikeTrap.cs
+  spike_shing ....... Chông đâm vút lên                                           SpikeTrap.cs
+  spike_scrape ...... Chông rút xuống lại                                         SpikeTrap.cs
+  spikeblock_hum .... Khối chông xoay ù ù (lặp)                                   SpikeBlockSpinner.cs
+  spikeblock_hit .... Khối chông đập trúng                                        SpikeBlockSpinner.cs
+  roller_clang ...... Trục chông lăn va chạm                                      SpikeRoller.cs
+  hammer_whoosh ..... Búa lớn vung xuống                                          HammerSmash.cs
+  hammer_boom ....... Búa đập xuống                                               HammerSmash.cs
+  hammer_tweet ...... Tiếng chim ríu rít khi người chơi bị búa đập choáng         HammerSmash.cs
+  punch_boing ....... Găng tay lò xo bật ra                                       PunchTrap.cs
+  punch_smack ....... Găng tay đấm trúng                                          PunchTrap.cs
+  spring_rattle ..... Lò xo rung cảnh báo trước khi bật                           SpringLauncher.cs
+  spring_boing ...... Lò xo bật tung người chơi                                   SpringLauncher.cs
+  pad_boing ......... Giẫm lên bệ nhún (jump pad)                                 JumpPad.cs
+  pad_chime ......... Nhảy đúng lúc trên bệ nhún (perfect jump)                   JumpPad.cs
+  wind_gust ......... Luồng gió thổi                                              WindJet.cs
+  oil_squelch ....... Giẫm vào vũng dầu trơn                                      OilSlick.cs
+  barrel_rumble ..... Thùng gỗ đang lăn                                           RollingBarrelSpawner.cs
+  barrel_thump ...... Thùng lăn đâm trúng                                         RollingBarrelSpawner.cs
+  guillotine_creak .. Máy chém kéo lên cót két (cảnh báo)                         GuillotineTrap.cs
+  guillotine_slam ... Lưỡi máy chém rơi xuống                                     GuillotineTrap.cs
+  guillotine_click .. Tiếng "tách" của cơ cấu máy chém                            GuillotineTrap.cs
+  crossbow_tick ..... Nỏ đang lên dây / đếm nhịp                                  CrossbowTurret.cs
+  crossbow_twang .... Nỏ bắn tên                                                  CrossbowTurret.cs
+  crossbow_thunk .... Mũi tên cắm vào tường / trúng người                         CrossbowTurret.cs
+  FlameWhoosh ....... Cột lửa phun                                                flame.cs
+
+04_Bomb – Súng cối bắn bom
+  mortar_thoomp ..... Cối bắn quả bom lên                                         BombMortar.cs
+  mortar_thud ....... Quả bom rơi chạm đất                                        BombMortar.cs
+  bomb_beep ......... Bom kêu bíp bíp trước khi nổ                                BombMortar.cs
+  bomb_boom ......... Bom nổ                                                      BombMortar.cs
+
+05_Monster – Quái vật đuổi
+  monster_huh ....... Quái thức dậy, phát hiện người chơi ("Huh?")                ChaserMonster.cs
+  monster_chomp ..... Quái cắn người chơi                                         ChaserMonster.cs
+  monster_poof ...... Quái biến mất / bị tiêu diệt                                ChaserMonster.cs
+
+06_Key_Door – Chìa khóa và cửa (cuối level 2)
+  key_chime ......... Nhặt chìa khóa                                              KeyDoor.cs
+  door_locked ....... Bấm F khi chưa có chìa -> cửa khóa                          KeyDoor.cs
+  door_unlock ....... Tra chìa mở khóa                                            KeyDoor.cs
+  door_creak ........ Cánh cửa kẽo kẹt mở ra                                      KeyDoor.cs
+  door_flash ........ Ánh sáng trắng lóe ra qua màn hình                          KeyDoor.cs
+
+07_Checkpoint – Checkpoint mua trong shop (giữ E để cắm)
+  cp_thud ........... Cắm cờ checkpoint xuống đất                                 PortableCheckpoint.cs
+  cp_chime .......... Checkpoint được kích hoạt                                   PortableCheckpoint.cs
+  cp_used ........... Hồi sinh tại checkpoint (checkpoint đã dùng)                PortableCheckpoint.cs
+
+08_Celebration – Ăn mừng qua level 1
+  ascent_riser ...... Nhạc cao dần khi nhân vật bay lên level 2                   CelebrationAudio.cs
+  arrival_sting ..... Đoạn nhạc ngắn khi tới level 2                              CelebrationAudio.cs
+  victory_fanfare ... Kèn chiến thắng khi chạm checkpoint đích                    CelebrationAudio.cs
+  fw_whoosh ......... Pháo hoa bay lên                                            FireworksShow.cs
+  fw_boom ........... Pháo hoa nổ                                                 FireworksShow.cs
+  fw_crackle ........ Pháo hoa lách tách                                          FireworksShow.cs
+
+09_Menu_Intro – Menu chính và đoạn intro
+  menu_hover ........ Di chuột qua nút menu                                       MainMenuFX.cs
+  menu_click ........ Bấm nút menu                                                MainMenuFX.cs
+  menu_whoosh ....... Chuyển cảnh / mở bảng (shop, settings)                      MainMenuFX.cs
+  intro_whoosh ...... Chuyển cảnh trong đoạn intro                                IntroCinematic.cs
+  intro_boom ........ Chữ "CLIMB!" đập xuất hiện cuối intro                       IntroCinematic.cs
+
+10_Music – Nhạc nền
+  bgm_synthwave ..... Nhạc nền phát liên tục từ menu vào game (menu to, vào game  DontDestroyAudio.cs
+                      nhỏ lại; tự giảm khi có nhạc ăn mừng)                       (object BGM_Manager)
+                      (nguồn: The Mountain – "Synthwave", Pixabay)
+
+11_Sky – Bầu trời (máy bay, thiên thạch)
+  jet_rumble ........ Tiếng động cơ máy bay bay ngang trời (lặp, âm 3D)            SkyLife.cs
+  meteor_roar ....... Tiếng gầm + lửa lách tách của thiên thạch đang rơi (lặp)     SkyMeteor.cs
+                      (tạo bằng SoundTools/gen_sky_sounds.py)
+
+12_Idle – Động tác đứng chờ riêng của từng hero
+  idle_puff ......... The Boss phả khói xì gà                                     HeroIdle.cs
+  idle_gulp ......... Sporty Granny uống nước                                     HeroIdle.cs
+  idle_beat ......... Big Vegas nhún nhảy (1 ô nhịp 116 BPM)                      HeroIdle.cs
+  idle_salute ....... Vanguard dập gót chào                                       HeroIdle.cs
+  idle_whistle ...... Foxy huýt sáo khi nhìn quanh                                HeroIdle.cs
+  idle_yawn ......... Foxy ngáp                                                   HeroIdle.cs
+  idle_magic ........ Forest Elf tung phép                                        HeroIdle.cs
+  idle_chew ......... Doozy nhai phô mai                                          HeroIdle.cs
+                      (tạo bằng SoundTools/gen_idle_sounds.py)
+
+13_Rewards – Quà đăng nhập hằng ngày, nhiệm vụ và thành tựu
+  reward_claim ...... Nhận thưởng (chuỗi chuông + tiếng xu lấp lánh)              RewardsUI.cs
+  quest_complete .... Hoàn thành nhiệm vụ / mở khoá thành tựu (hợp âm chuông)     RewardsUI.Toast.cs
+  chest_open ........ Mở rương quà ngày 7 và rương thưởng nhiệm vụ                RewardsUI.cs
+                      (tạo bằng SoundTools/gen_reward_sounds.py)

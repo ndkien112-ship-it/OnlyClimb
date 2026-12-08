@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a7f7facd0eb62e948a731b57825b2bc5, type: 3}
+  m_Name: PetLibrary
+  m_EditorClassIdentifier: 
+  entries:
+  - id: pet_oodi
+    model: {fileID: 919132149155446097, guid: 812603df7bc42d6469c4a6a72e38adc8, type: 3}
+    idle: {fileID: -5252816984213320552, guid: 812603df7bc42d6469c4a6a72e38adc8, type: 3}
+    walk: {fileID: -3419257869308726280, guid: 812603df7bc42d6469c4a6a72e38adc8, type: 3}
+    run: {fileID: 6861445081996442198, guid: 812603df7bc42d6469c4a6a72e38adc8, type: 3}
+    jump: {fileID: -2993534804863918692, guid: 812603df7bc42d6469c4a6a72e38adc8, type: 3}
+    happy: {fileID: -2473369329123925276, guid: 812603df7bc42d6469c4a6a72e38adc8, type: 3}
+  - id: pet_oobi
+    model: {fileID: 919132149155446097, guid: 913e7e4fe411bf44a8ea736c1eac7e13, type: 3}
+    idle: {fileID: -5252816984213320552, guid: 913e7e4fe411bf44a8ea736c1eac7e13, type: 3}
+    walk: {fileID: -3419257869308726280, guid: 913e7e4fe411bf44a8ea736c1eac7e13, type: 3}
+    run: {fileID: 6861445081996442198, guid: 913e7e4fe411bf44a8ea736c1eac7e13, type: 3}
+    jump: {fileID: -2993534804863918692, guid: 913e7e4fe411bf44a8ea736c1eac7e13, type: 3}
+    happy: {fileID: -2473369329123925276, guid: 913e7e4fe411bf44a8ea736c1eac7e13, type: 3}
+  - id: pet_oopi
+    model: {fileID: 919132149155446097, guid: a8a46ee8ba4c7a84bad7a65db1101f2a, type: 3}
+    idle: {fileID: -5252816984213320552, guid: a8a46ee8ba4c7a84bad7a65db1101f2a, type: 3}
+    walk: {fileID: -3419257869308726280, guid: a8a46ee8ba4c7a84bad7a65db1101f2a, type: 3}
+    run: {fileID: 6861445081996442198, guid: a8a46ee8ba4c7a84bad7a65db1101f2a, type: 3}
+    jump: {fileID: -2993534804863918692, guid: a8a46ee8ba4c7a84bad7a65db1101f2a, type: 3}
+    happy: {fileID: -2473369329123925276, guid: a8a46ee8ba4c7a84bad7a65db1101f2a, type: 3}
+  - id: pet_ooli
+    model: {fileID: 919132149155446097, guid: 55a4c411a6c25b9498d5fe9aea32aa3f, type: 3}
+    idle: {fileID: -5252816984213320552, guid: 55a4c411a6c25b9498d5fe9aea32aa3f, type: 3}
+    walk: {fileID: -3419257869308726280, guid: 55a4c411a6c25b9498d5fe9aea32aa3f, type: 3}
+    run: {fileID: 6861445081996442198, guid: 55a4c411a6c25b9498d5fe9aea32aa3f, type: 3}
+    jump: {fileID: -2993534804863918692, guid: 55a4c411a6c25b9498d5fe9aea32aa3f, type: 3}
+    happy: {fileID: -2473369329123925276, guid: 55a4c411a6c25b9498d5fe9aea32aa3f, type: 3}
+  - id: pet_oozi
+    model: {fileID: 919132149155446097, guid: 5c6a60c967a4fe64e82e9f4aafea3290, type: 3}
+    idle: {fileID: -5252816984213320552, guid: 5c6a60c967a4fe64e82e9f4aafea3290, type: 3}
+    walk: {fileID: -3419257869308726280, guid: 5c6a60c967a4fe64e82e9f4aafea3290, type: 3}
+    run: {fileID: 6861445081996442198, guid: 5c6a60c967a4fe64e82e9f4aafea3290, type: 3}
+    jump: {fileID: -2993534804863918692, guid: 5c6a60c967a4fe64e82e9f4aafea3290, type: 3}
+    happy: {fileID: -2473369329123925276, guid: 5c6a60c967a4fe64e82e9f4aafea3290, type: 3}

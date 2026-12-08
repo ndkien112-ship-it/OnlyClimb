@@ -1,0 +1,9 @@
+Tha file nhan vat (.fbx tu Mixamo) vao thu muc nay la shop tu co nhan vat moi o tab HEROES.
+
+Dat ten file de dat gia:
+  Knight.fbx          -> 3000 vang (mac dinh)
+  Knight_5000.fbx     -> 5000 vang
+  Knight_300gem.fbx   -> 300 gem
+
+Danh sach characters.txt tu cap nhat khi them/xoa file (hoac Tools > Shop > Refresh Character List).
+Khong dat file animation (ten co dau @) vao day.

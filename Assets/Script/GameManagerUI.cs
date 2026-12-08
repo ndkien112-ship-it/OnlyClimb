@@ -40,6 +40,14 @@ public class GameManagerUI : MonoBehaviour
     // Mỗi khi load lại Scene (sau khi chết hoặc qua màn)
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
+        if (scene.name.ToLower().Contains("menu"))
+        {
+            elapsedTime = 0f;
+            deathCount = 0;
+            isGameActive = false;
+            return;
+        }
+
         // Cho đồng hồ chạy lại bình thường
         isGameActive = true;
 
@@ -85,6 +93,7 @@ public class GameManagerUI : MonoBehaviour
     public void AddDeath()
     {
         deathCount++;
+        RewardBook.Report("death");
         UpdateDeathUI();
     }
 
@@ -92,6 +101,27 @@ public class GameManagerUI : MonoBehaviour
     {
         if (deathText != null) 
             deathText.text = "DEATHS: " + deathCount;
+    }
+
+    public float Elapsed { get { return elapsedTime; } }
+    public int Deaths { get { return deathCount; } }
+
+    public void ResetRun()
+    {
+        elapsedTime = 0f;
+        deathCount = 0;
+        isGameActive = true;
+        UpdateDeathUI();
+    }
+
+    public void PauseTimer()
+    {
+        isGameActive = false;
+    }
+
+    public void ResumeTimer()
+    {
+        isGameActive = true;
     }
 
     public void StopTimer()
