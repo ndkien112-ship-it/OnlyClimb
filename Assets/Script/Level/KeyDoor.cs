@@ -27,8 +27,15 @@ public static class KeyDoorBoot
         {
             string n = g.name.ToLower();
             if ((n == "key" || n.StartsWith("key ")) && g.GetComponent<KeyPickup>() == null) g.AddComponent<KeyPickup>();
-            if (n.StartsWith("door-rotate") && g.GetComponent<DoorExit>() == null) g.AddComponent<DoorExit>();
+            if (n.StartsWith("door-rotate") && g.GetComponent<DoorExit>() == null) g.AddComponent<DoorExit>().nextScene = NextOf(s.name);
         }
+    }
+
+    public static string NextOf(string scene)
+    {
+        System.Text.RegularExpressions.Match m = System.Text.RegularExpressions.Regex.Match(scene, @"(\d+)\s*$");
+        int n = m.Success ? int.Parse(m.Groups[1].Value) : 2;
+        return "Level " + (n + 1);
     }
 
     public static AudioClip Tone(string name, float len, float[] freqs, float decay, float vol)
@@ -597,6 +604,30 @@ public class DoorExit : MonoBehaviour
     void Update()
     {
         FindPlayer();
+#if UNITY_EDITOR
+        if (player != null && !busy)
+        {
+            if (Input.GetKeyDown(KeyCode.F7))
+            {
+                KeyDoorBoot.HasKey = true;
+                Vector3 fwd = transform.forward;
+                fwd.y = 0f;
+                fwd.Normalize();
+                float half = Mathf.Max(bounds.extents.x, bounds.extents.z);
+                CharacterController cc = player.GetComponent<CharacterController>();
+                if (cc != null) cc.enabled = false;
+                player.transform.position = new Vector3(bounds.center.x, bounds.min.y + 0.1f, bounds.center.z) + fwd * (half + 1.5f);
+                if (cc != null) cc.enabled = true;
+            }
+            if (Input.GetKeyDown(KeyCode.F8))
+            {
+                KeyDoorBoot.HasKey = false;
+                CheckpointManager.Clear();
+                SceneManager.LoadScene(nextScene);
+                return;
+            }
+        }
+#endif
         if (player == null || busy) { near = false; return; }
         Vector3 p = player.transform.position;
         Vector3 c = new Vector3(bounds.center.x, bounds.min.y, bounds.center.z);
@@ -847,11 +878,13 @@ public class DoorExit : MonoBehaviour
         }
         flash = 1f;
         KeyDoorBoot.HasKey = false;
-        PlayerPrefs.SetInt("oc_level_reached", Mathf.Max(PlayerPrefs.GetInt("oc_level_reached", 2), 3));
+        System.Text.RegularExpressions.Match lv = System.Text.RegularExpressions.Regex.Match(nextScene ?? "", @"(\d+)\s*$");
+        int reached = lv.Success ? int.Parse(lv.Groups[1].Value) : 3;
+        PlayerPrefs.SetInt("oc_level_reached", Mathf.Max(PlayerPrefs.GetInt("oc_level_reached", 2), reached));
         PlayerPrefs.Save();
 
         subText = "";
-        bigText = "LEVEL 3";
+        bigText = string.IsNullOrEmpty(nextScene) ? "LEVEL 3" : nextScene.ToUpper();
         t = 0f;
         while (t < 1.2f)
         {
@@ -861,6 +894,7 @@ public class DoorExit : MonoBehaviour
         }
         if (!string.IsNullOrEmpty(nextScene) && Application.CanStreamedLevelBeLoaded(nextScene))
         {
+            CheckpointManager.Clear();
             SceneManager.LoadScene(nextScene);
             yield break;
         }

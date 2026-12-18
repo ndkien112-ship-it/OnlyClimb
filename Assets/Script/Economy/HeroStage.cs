@@ -20,9 +20,9 @@ public class HeroStage : MonoBehaviour
     int step = -1;
     float timer;
     float age;
-    float idleSpin;
+    float idleSpin = 2f;
     float spinVel;
-    float yaw = 200f;
+    float yaw = 0f;
     HeroIdle signature;
     string heroId;
 

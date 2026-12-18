@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b3e9c41d2a84f05b6e1c8a9f0d23e57, type: 3}
+  m_Name: SeaShips
+  m_EditorClassIdentifier: 
+  ships:
+  - {fileID: 919132149155446097, guid: 50b9dec6543b3a849a9183cf875399d4, type: 3}
+  - {fileID: 919132149155446097, guid: 5d8b7827301d74f4281a4e5ed862e04a, type: 3}
+  - {fileID: 919132149155446097, guid: 14bb153a7193c864895c7ec073cf6c9d, type: 3}
+  - {fileID: 919132149155446097, guid: 257f89459c150314bae39dd76c622f1e, type: 3}
+  - {fileID: 919132149155446097, guid: 03dcd1556e476a849bbbf19415961bfa, type: 3}
+  - {fileID: 919132149155446097, guid: 4fc27c20255790b4e96d991e15c92931, type: 3}
+  - {fileID: 919132149155446097, guid: cedb9a6bf75b901429c4ad5614644a63, type: 3}
+  - {fileID: 919132149155446097, guid: 7e1ccd4ab20486b44b7c6de07a2c4dac, type: 3}
+  - {fileID: 919132149155446097, guid: e10f673712eb06545815e30f237c6ebe, type: 3}
+  - {fileID: 919132149155446097, guid: d34f0c48e6d01a540ad9bcbe27006a3b, type: 3}
+  - {fileID: 919132149155446097, guid: 516f38c4d9a76594498811f01e21f2a8, type: 3}
+  - {fileID: 919132149155446097, guid: 1de96ae24997e264b9f892ebca8d2141, type: 3}
+  lengths:
+  - 170
+  - 150
+  - 110
+  - 70
+  - 48
+  - 125
+  - 30
+  - 28
+  - 32
+  - 20
+  - 16
+  - 18

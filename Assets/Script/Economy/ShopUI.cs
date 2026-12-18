@@ -665,10 +665,7 @@ public partial class ShopUI : MonoBehaviour
         hr.offsetMax = new Vector2(-16f, -10f);
         hi.GetComponent<Image>().raycastTarget = false;
 
-        TextMeshProUGUI t = MakeText(go.transform, label, size, TextAlignmentOptions.Center, Color.white);
-        t.fontStyle = FontStyles.Bold;
-        Glow(t, Color.Lerp(fill, Color.black, 0.6f));
-        Stretch(t.rectTransform);
+        GameUIKit.PillLabel(go.transform, label, size, Color.Lerp(fill, Color.black, 0.6f), font);
         return b;
     }
 

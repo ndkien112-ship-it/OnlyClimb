@@ -25,7 +25,8 @@ public static class SoundBank
         new[] { "10_Music", "bgm_synthwave" },
         new[] { "11_Sky", "jet_rumble", "meteor_roar" },
         new[] { "12_Idle", "idle_puff", "idle_gulp", "idle_beat", "idle_salute", "idle_whistle", "idle_yawn", "idle_magic", "idle_chew" },
-        new[] { "13_Rewards", "reward_claim", "quest_complete", "chest_open" }
+        new[] { "13_Rewards", "reward_claim", "quest_complete", "chest_open" },
+        new[] { "14_Sea", "ocean_loop", "boat_creak", "seagull", "oar_splash", "hull_crash", "motor_loop", "whirlpool_loop", "mine_blast", "geyser_burst", "geyser_rumble", "leviathan_roar", "leviathan_growl", "leviathan_snarl" }
     };
 
     static Dictionary<string, string> groupOf;

@@ -154,10 +154,47 @@ public static class GameUIKit
         hr.offsetMax = new Vector2(-14f, -9f);
         hi.GetComponent<Image>().raycastTarget = false;
 
-        TextMeshProUGUI t = Text(go.transform, label, size, TextAlignmentOptions.Center, Color.white, true);
-        Glow(t, Color.Lerp(fill, Color.black, 0.6f));
-        Stretch(t.rectTransform);
+        PillLabel(go.transform, label, size, Color.Lerp(fill, Color.black, 0.6f), null);
         return b;
+    }
+
+    public static TextMeshProUGUI PillLabel(Transform btn, string label, float size, Color outline, TMP_FontAsset fontOverride)
+    {
+        string main = label;
+        bool arrow = label.Length > 1 && label.EndsWith(">");
+        if (arrow) main = label.Substring(0, label.Length - 1).TrimEnd();
+        bool tiny = main.Length <= 2;
+        float side = tiny ? 12f : 30f;
+        float arrowW = arrow ? size * 0.9f : 0f;
+
+        TextMeshProUGUI t = Text(btn, main, size, TextAlignmentOptions.Center, Color.white, true);
+        if (fontOverride != null) t.font = fontOverride;
+        Glow(t, outline);
+        t.enableAutoSizing = true;
+        t.fontSizeMax = size;
+        t.fontSizeMin = Mathf.Max(10f, size * 0.45f);
+        t.overflowMode = TextOverflowModes.Overflow;
+        t.margin = Vector4.zero;
+        RectTransform rt = t.rectTransform;
+        rt.anchorMin = Vector2.zero;
+        rt.anchorMax = Vector2.one;
+        rt.offsetMin = new Vector2(side, 4f);
+        rt.offsetMax = new Vector2(-(side + arrowW), -4f);
+
+        if (arrow)
+        {
+            TextMeshProUGUI a = Text(btn, ">", size * 0.85f, TextAlignmentOptions.Center, Color.white, true);
+            if (fontOverride != null) a.font = fontOverride;
+            Glow(a, outline);
+            a.name = "Arrow";
+            RectTransform ar = a.rectTransform;
+            ar.anchorMin = new Vector2(1f, 0f);
+            ar.anchorMax = new Vector2(1f, 1f);
+            ar.pivot = new Vector2(1f, 0.5f);
+            ar.sizeDelta = new Vector2(arrowW, -8f);
+            ar.anchoredPosition = new Vector2(-side + 6f, 0f);
+        }
+        return t;
     }
 
     public static GameObject Panel(Transform parent, string name, Vector2 size)
